@@ -1,0 +1,3536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ShieldScam Cyber Safety Challenge</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#050b14;
+    color:#eaf4ff;
+    min-height:100vh;
+}
+
+button{
+    cursor:pointer;
+}
+
+.app{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:250px;
+    background:#07111f;
+    border-right:1px solid #123456;
+    padding:20px;
+    position:fixed;
+    top:0;
+    bottom:0;
+    left:0;
+    overflow-y:auto;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:#32a8ff;
+    margin-bottom:25px;
+}
+
+.logo span{
+    color:white;
+}
+
+.nav-btn{
+    width:100%;
+    background:transparent;
+    border:0;
+    color:#a9bfd6;
+    padding:13px;
+    margin-bottom:7px;
+    border-radius:10px;
+    text-align:left;
+    font-size:15px;
+}
+
+.nav-btn:hover,
+.nav-btn.active{
+    background:#0d2741;
+    color:#4db7ff;
+}
+
+.main{
+    margin-left:250px;
+    width:calc(100% - 250px);
+    padding:25px;
+}
+
+/* TOP */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+    gap:15px;
+}
+
+.top-title{
+    font-size:27px;
+    font-weight:bold;
+}
+
+.stats{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.stat{
+    background:#0a1728;
+    border:1px solid #153758;
+    padding:10px 15px;
+    border-radius:12px;
+    color:#9fd5ff;
+}
+
+/* PAGES */
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+/* CARDS */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.card{
+    background:#091725;
+    border:1px solid #153758;
+    border-radius:16px;
+    padding:20px;
+    margin-bottom:15px;
+}
+
+.card h2{
+    margin-bottom:10px;
+}
+
+.card h3{
+    margin-bottom:8px;
+}
+
+.card p{
+    color:#adc2d8;
+    line-height:1.6;
+}
+
+.blue{
+    color:#38adff;
+}
+
+.green{
+    color:#4ee59a;
+}
+
+.yellow{
+    color:#ffd166;
+}
+
+.red{
+    color:#ff647c;
+}
+
+/* BUTTONS */
+
+.primary{
+    background:#168cff;
+    color:white;
+    border:0;
+    padding:11px 18px;
+    border-radius:9px;
+    font-weight:bold;
+}
+
+.primary:hover{
+    background:#0073dc;
+}
+
+.secondary{
+    background:#102238;
+    color:#9fd5ff;
+    border:1px solid #20517d;
+    padding:10px 16px;
+    border-radius:9px;
+}
+
+.danger{
+    background:#501d29;
+    color:#ff9eac;
+    border:1px solid #81313f;
+    padding:10px 16px;
+    border-radius:9px;
+}
+
+/* DASHBOARD */
+
+.hero{
+    background:linear-gradient(135deg,#09213a,#07111f);
+    border:1px solid #164c79;
+    border-radius:20px;
+    padding:30px;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.progress{
+    height:10px;
+    background:#142336;
+    border-radius:10px;
+    overflow:hidden;
+    margin:10px 0;
+}
+
+.progress div{
+    height:100%;
+    background:#1b9bff;
+    width:0%;
+}
+
+/* LESSONS */
+
+.lesson-card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+
+.locked{
+    opacity:.45;
+}
+
+.lesson-content{
+    line-height:1.7;
+    color:#c3d4e5;
+}
+
+.lesson-content h3{
+    color:#45b3ff;
+    margin-top:18px;
+}
+
+.lesson-content ul{
+    margin-left:25px;
+    margin-top:8px;
+}
+
+.activity-box{
+    background:#06101d;
+    border:1px dashed #21618f;
+    padding:15px;
+    border-radius:12px;
+    margin-top:20px;
+}
+
+/* QUIZ */
+
+.quiz-option{
+    width:100%;
+    text-align:left;
+    padding:14px;
+    background:#0a1929;
+    border:1px solid #1b4264;
+    color:white;
+    border-radius:10px;
+    margin:7px 0;
+}
+
+.quiz-option:hover{
+    background:#10304e;
+}
+
+.quiz-option.correct{
+    border-color:#31d78a;
+    background:#0b3a2b;
+}
+
+.quiz-option.wrong{
+    border-color:#ff526d;
+    background:#401923;
+}
+
+.explanation{
+    margin-top:15px;
+    background:#071b2d;
+    border-left:4px solid #279fff;
+    padding:15px;
+    border-radius:8px;
+}
+
+/* DETECT */
+
+textarea,
+input,
+select{
+    width:100%;
+    background:#06111f;
+    border:1px solid #20517d;
+    color:white;
+    padding:13px;
+    border-radius:9px;
+    outline:none;
+    margin:7px 0 15px;
+}
+
+textarea{
+    min-height:170px;
+    resize:vertical;
+}
+
+.detect-result{
+    margin-top:20px;
+}
+
+.risk{
+    padding:15px;
+    border-radius:12px;
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.risk.low{
+    background:#093525;
+    color:#56efad;
+}
+
+.risk.medium{
+    background:#44350b;
+    color:#ffd85c;
+}
+
+.risk.high{
+    background:#491723;
+    color:#ff7489;
+}
+
+.signal{
+    display:inline-block;
+    background:#10253a;
+    border:1px solid #235273;
+    color:#8ed1ff;
+    padding:7px 10px;
+    margin:5px;
+    border-radius:20px;
+}
+
+/* MISSIONS */
+
+.mission-card{
+    min-height:220px;
+}
+
+.mission-complete{
+    border-color:#26d78a;
+}
+
+/* BADGES */
+
+.badge{
+    text-align:center;
+    padding:20px;
+    background:#091725;
+    border:1px solid #183e60;
+    border-radius:16px;
+}
+
+.badge.locked{
+    filter:grayscale(1);
+}
+
+.badge-icon{
+    font-size:45px;
+    margin-bottom:10px;
+}
+
+/* CUSTOMIZE */
+
+.avatar{
+    font-size:100px;
+    text-align:center;
+    padding:20px;
+}
+
+/* NEWS */
+
+.news{
+    border-left:4px solid #168cff;
+}
+
+/* TOAST */
+
+#toast{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#10263c;
+    border:1px solid #258bd1;
+    color:white;
+    padding:15px 20px;
+    border-radius:10px;
+    display:none;
+    z-index:999;
+}
+
+/* MOBILE */
+
+.mobile-menu{
+    display:none;
+}
+
+@media(max-width:800px){
+
+    .sidebar{
+        display:none;
+    }
+
+    .sidebar.open{
+        display:block;
+        z-index:100;
+        width:260px;
+    }
+
+    .main{
+        margin-left:0;
+        width:100%;
+        padding:15px;
+    }
+
+    .mobile-menu{
+        display:block;
+        background:#0b2035;
+        border:1px solid #20517d;
+        color:#55baff;
+        padding:10px 14px;
+        border-radius:8px;
+    }
+
+    .topbar{
+        align-items:flex-start;
+    }
+
+    .hero h1{
+        font-size:27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+<div class="logo">
+🛡️ Shield<span>Scam</span>
+</div>
+
+<button class="nav-btn active" onclick="showPage('dashboard',this)">
+🏠 Dashboard
+</button>
+
+<button class="nav-btn" onclick="showPage('lessons',this)">
+📚 Lessons
+</button>
+
+<button class="nav-btn" onclick="showPage('quiz',this)">
+🧠 Quiz
+</button>
+
+<button class="nav-btn" onclick="showPage('missions',this)">
+🎮 Missions
+</button>
+
+<button class="nav-btn" onclick="showPage('detect',this)">
+🕵️ Detect
+</button>
+
+<button class="nav-btn" onclick="showPage('latest',this)">
+📰 Latest Scams
+</button>
+
+<button class="nav-btn" onclick="showPage('badges',this)">
+🏅 Badges
+</button>
+
+<button class="nav-btn" onclick="showPage('customize',this)">
+👕 Customize
+</button>
+
+<button class="nav-btn" onclick="showPage('boss',this)">
+👑 Final Boss
+</button>
+
+</aside>
+
+
+<main class="main">
+
+<div class="topbar">
+
+<div style="display:flex;gap:10px;align-items:center">
+
+<button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+
+<div class="top-title" id="pageTitle">
+Dashboard
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">⭐ XP <b id="xp">0</b></div>
+
+<div class="stat">🛡️ Points <b id="points">0</b></div>
+
+<div class="stat">🔥 Streak <b id="streak">0</b></div>
+
+<div class="stat">LV <b id="level">1</b></div>
+
+</div>
+
+</div>
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section class="page active" id="dashboard">
+
+<div class="hero">
+
+<h1>Welcome to ShieldScam 🛡️</h1>
+
+<p>
+Learn how to detect scams, investigate suspicious messages,
+protect accounts and make safer decisions online.
+</p>
+
+<br>
+
+<h3>Level <span id="heroLevel">1</span></h3>
+
+<div class="progress">
+<div id="levelProgress"></div>
+</div>
+
+<p id="levelText">
+0 / 100 XP
+</p>
+
+</div>
+
+
+<div class="grid">
+
+<div class="card">
+<h3>📚 Lessons</h3>
+<h2 id="lessonStat">0 / 15</h2>
+<p>Complete real learning activities.</p>
+</div>
+
+<div class="card">
+<h3>🧠 Quiz</h3>
+<h2 id="quizStat">0 / 100</h2>
+<p>Unique questions. No repeated completed questions.</p>
+</div>
+
+<div class="card">
+<h3>🎮 Missions</h3>
+<h2 id="missionStat">0 / 8</h2>
+<p>Complete interactive cyber-safety challenges.</p>
+</div>
+
+<div class="card">
+<h3>🏅 Badges</h3>
+<h2 id="badgeStat">0 / 10</h2>
+<p>Unlock achievements.</p>
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>🚨 Safety Rule</h2>
+
+<p>
+<b class="blue">STOP → THINK → VERIFY</b>
+</p>
+
+<p>
+Never share passwords, OTPs or sensitive account information
+because someone asks for them unexpectedly.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- ================= LESSONS ================= -->
+
+<section class="page" id="lessons">
+
+<div class="card">
+
+<h2>📚 15 Cyber Safety Lessons</h2>
+
+<p>
+Each lesson contains learning material, an activity and a knowledge check.
+You must pass the knowledge check before the lesson becomes complete.
+</p>
+
+</div>
+
+<div id="lessonList"></div>
+
+</section>
+
+
+<!-- ================= LESSON VIEW ================= -->
+
+<section class="page" id="lessonView">
+
+<div class="card">
+
+<button class="secondary" onclick="showPage('lessons')">
+← Back to Lessons
+</button>
+
+<h1 id="lessonTitle" style="margin-top:20px"></h1>
+
+<div id="lessonBody" class="lesson-content"></div>
+
+<div class="activity-box">
+
+<h2>🎯 Activity</h2>
+
+<div id="lessonActivity"></div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<h2>🧠 Knowledge Check</h2>
+
+<div id="lessonQuiz"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= QUIZ ================= -->
+
+<section class="page" id="quiz">
+
+<div class="card">
+
+<h1>🧠 ShieldScam Quiz</h1>
+
+<p>
+100 unique questions. Every completed question is saved locally.
+Completed questions will not appear again.
+</p>
+
+<br>
+
+<div id="quizArea"></div>
+
+</div>
+
+</section>
+
+
+<!-- ================= MISSIONS ================= -->
+
+<section class="page" id="missions">
+
+<div class="card">
+
+<h1>🎮 Missions</h1>
+
+<p>
+Complete real tasks to earn Shield Points and badges.
+</p>
+
+</div>
+
+<div id="missionList" class="grid"></div>
+
+</section>
+
+
+<!-- ================= DETECT ================= -->
+
+<section class="page" id="detect">
+
+<div class="card">
+
+<h1>🕵️ Scam Detector</h1>
+
+<p>
+Paste a message you received. ShieldScam will analyse common scam
+signals such as urgency, OTP requests, passwords, links, payment,
+prizes, investment, impersonation and phone numbers.
+</p>
+
+<br>
+
+<h2>📩 Check Message</h2>
+
+<textarea id="messageInput"
+placeholder="Paste the message here..."></textarea>
+
+<button class="primary" onclick="detectMessage()">
+🔍 Analyse Message
+</button>
+
+<div id="messageResult"></div>
+
+</div>
+
+
+<div class="card">
+
+<h2>📞 Check Phone Number</h2>
+
+<p>
+Enter a phone number to analyse its format and scam-related clues.
+This is a risk indicator, not proof that the number belongs to a scammer.
+</p>
+
+<input
+id="phoneInput"
+placeholder="+60 12-345 6789"
+/>
+
+<button class="primary" onclick="detectPhone()">
+📞 Check Number
+</button>
+
+<div id="phoneResult"></div>
+
+</div>
+
+</section>
+
+
+<!-- ================= LATEST ================= -->
+
+<section class="page" id="latest">
+
+<div class="card">
+
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+
+<div>
+
+<h1>📰 Latest Scam Information</h1>
+
+<p>
+Awareness feed about current scam patterns and digital threats.
+</p>
+
+</div>
+
+<button class="primary" onclick="refreshNews()">
+🔄 Refresh
+</button>
+
+</div>
+
+<p id="newsUpdated" style="margin-top:15px"></p>
+
+</div>
+
+<div id="newsList"></div>
+
+</section>
+
+
+<!-- ================= BADGES ================= -->
+
+<section class="page" id="badges">
+
+<div class="card">
+
+<h1>🏅 Badge Collection</h1>
+
+<p>
+Earn badges by actually completing lessons, missions and quizzes.
+</p>
+
+</div>
+
+<div id="badgeList" class="grid"></div>
+
+</section>
+
+
+<!-- ================= CUSTOMIZE ================= -->
+
+<section class="page" id="customize">
+
+<div class="card">
+
+<h1>👕 Character Customize</h1>
+
+<p>
+Choose your Avatar, Outfit and Tool.
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<h2>Character</h2>
+
+<div class="avatar" id="avatarPreview">
+🧑‍💻
+</div>
+
+<button class="secondary" onclick="changeAvatar('🧑‍💻')">
+🧑‍💻
+</button>
+
+<button class="secondary" onclick="changeAvatar('🕵️')">
+🕵️
+</button>
+
+<button class="secondary" onclick="changeAvatar('👩‍💻')">
+👩‍💻
+</button>
+
+<button class="secondary" onclick="changeAvatar('🦸')">
+🦸
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>Outfit</h2>
+
+<select id="outfit" onchange="saveCustomization()">
+
+<option>Blue Shield Suit</option>
+<option>Cyber Hoodie</option>
+<option>Investigator Jacket</option>
+<option>Guardian Armor</option>
+
+</select>
+
+<h2>Tool</h2>
+
+<select id="tool" onchange="saveCustomization()">
+
+<option>🔍 Digital Magnifier</option>
+<option>🛡️ Shield Scanner</option>
+<option>📱 Cyber Phone</option>
+<option>💻 Cyber Laptop</option>
+
+</select>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= FINAL BOSS ================= -->
+
+<section class="page" id="boss">
+
+<div class="card">
+
+<h1>👑 Final Boss — Master Scammer</h1>
+
+<p>
+Defeat the Master Scammer by identifying the red flags in five scenarios.
+</p>
+
+<br>
+
+<div id="bossArea"></div>
+
+</div>
+
+</section>
+
+
+</main>
+
+</div>
+
+<div id="toast"></div>
+
+
+<script>
+
+/* ============================================================
+   STORAGE
+============================================================ */
+
+const STORAGE_KEY="shieldscam_v_final";
+
+let state=JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+
+    xp:0,
+    points:0,
+
+    lessons:[],
+    quizCompleted:[],
+
+    missions:[],
+    badges:[],
+
+    boss:false,
+
+    avatar:"🧑‍💻",
+    outfit:"Blue Shield Suit",
+    tool:"🔍 Digital Magnifier",
+
+    streak:0,
+    lastActive:null
+
+};
+
+function save(){
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(state)
+    );
+
+    updateUI();
+}
+
+
+/* ============================================================
+   XP / POINTS
+============================================================ */
+
+function addReward(xp,points){
+
+    state.xp+=xp;
+    state.points+=points;
+
+    save();
+
+    toast(`+${xp} XP  +${points} Shield Points`);
+}
+
+
+function getLevel(){
+
+    return Math.floor(state.xp/100)+1;
+}
+
+
+/* ============================================================
+   STREAK
+============================================================ */
+
+function updateStreak(){
+
+    let today=new Date().toISOString().slice(0,10);
+
+    if(state.lastActive!==today){
+
+        let yesterday=new Date();
+
+        yesterday.setDate(yesterday.getDate()-1);
+
+        let y=yesterday.toISOString().slice(0,10);
+
+        if(state.lastActive===y){
+
+            state.streak++;
+
+        }else{
+
+            state.streak=1;
+
+        }
+
+        state.lastActive=today;
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(state)
+        );
+    }
+}
+
+
+/* ============================================================
+   UI
+============================================================ */
+
+function updateUI(){
+
+    updateStreak();
+
+    document.getElementById("xp").textContent=state.xp;
+
+    document.getElementById("points").textContent=state.points;
+
+    document.getElementById("level").textContent=getLevel();
+
+    document.getElementById("heroLevel").textContent=getLevel();
+
+    document.getElementById("streak").textContent=state.streak;
+
+    let progress=state.xp%100;
+
+    document.getElementById("levelProgress").style.width=
+        progress+"%";
+
+    document.getElementById("levelText").textContent=
+        progress+" / 100 XP";
+
+    document.getElementById("lessonStat").textContent=
+        state.lessons.length+" / 15";
+
+    document.getElementById("quizStat").textContent=
+        state.quizCompleted.length+" / 100";
+
+    document.getElementById("missionStat").textContent=
+        state.missions.length+" / 8";
+
+    document.getElementById("badgeStat").textContent=
+        state.badges.length+" / "+badges.length;
+
+    renderBadges();
+    renderLessons();
+    renderMissions();
+}
+
+
+/* ============================================================
+   PAGE NAVIGATION
+============================================================ */
+
+function showPage(id,btn){
+
+    document.querySelectorAll(".page")
+    .forEach(p=>p.classList.remove("active"));
+
+    let page=document.getElementById(id);
+
+    if(page) page.classList.add("active");
+
+    document.querySelectorAll(".nav-btn")
+    .forEach(b=>b.classList.remove("active"));
+
+    if(btn) btn.classList.add("active");
+
+    let titles={
+
+        dashboard:"Dashboard",
+        lessons:"Lessons",
+        quiz:"Quiz",
+        missions:"Missions",
+        detect:"Detect",
+        latest:"Latest Scam Information",
+        badges:"Badges",
+        customize:"Customize",
+        boss:"Final Boss",
+        lessonView:"Lesson"
+
+    };
+
+    document.getElementById("pageTitle").textContent=
+        titles[id] || "ShieldScam";
+
+    if(id==="quiz") loadQuiz();
+
+    if(id==="latest") renderNews();
+
+    if(id==="boss") renderBoss();
+
+    document.getElementById("sidebar").classList.remove("open");
+}
+
+
+function toggleSidebar(){
+
+    document
+        .getElementById("sidebar")
+        .classList.toggle("open");
+
+}
+
+
+/* ============================================================
+   LESSON DATA
+============================================================ */
+
+const lessons=[
+
+{
+title:"Scam Awareness 101 🛡️",
+
+objective:"Understand what scams are and how scammers manipulate people.",
+
+content:`
+
+<h3>What is a scam?</h3>
+
+<p>
+A scam is a dishonest attempt to trick someone into giving away
+money, personal information, account access or other valuable things.
+</p>
+
+<h3>Where can scams appear?</h3>
+
+<ul>
+<li>SMS</li>
+<li>WhatsApp</li>
+<li>Email</li>
+<li>Phone calls</li>
+<li>Social media</li>
+<li>Fake websites</li>
+<li>Online shopping platforms</li>
+</ul>
+
+<h3>The Scam Cycle</h3>
+
+<ol>
+<li><b>Contact</b> — scammer contacts the target.</li>
+<li><b>Trust</b> — scammer pretends to be trustworthy.</li>
+<li><b>Pressure</b> — fear, urgency or excitement is created.</li>
+<li><b>Action</b> — target clicks, pays or shares information.</li>
+<li><b>Loss</b> — money or information may be lost.</li>
+</ol>
+
+<h3>Golden Rule</h3>
+
+<p class="blue">
+STOP → THINK → VERIFY
+</p>
+`,
+
+activity:[
+"URGENT! Click this link now.",
+"School timetable has been updated on the official portal.",
+"Your friend suddenly asks for money from a new number."
+],
+
+answers:["scam","safe","verify"],
+
+quiz:{
+q:"What is the best general response to an unexpected urgent request?",
+options:[
+"Act immediately",
+"Stop and verify",
+"Send money",
+"Share information"
+],
+answer:1
+}
+
+},
+
+{
+title:"Phishing 🎣",
+
+objective:"Learn how phishing messages try to steal information.",
+
+content:`
+
+<h3>What is phishing?</h3>
+
+<p>
+Phishing happens when someone pretends to be a trusted person or
+organization to trick you into revealing information or clicking
+a harmful link.
+</p>
+
+<h3>Common targets</h3>
+
+<ul>
+<li>Passwords</li>
+<li>Banking information</li>
+<li>OTP / verification codes</li>
+<li>Account details</li>
+</ul>
+
+<h3>Warning signs</h3>
+
+<ul>
+<li>Unexpected messages</li>
+<li>Urgency</li>
+<li>Suspicious links</li>
+<li>Requests for sensitive information</li>
+<li>Strange sender addresses</li>
+</ul>
+
+<h3>Important</h3>
+
+<p>
+HTTPS alone does not prove that a website is legitimate.
+</p>
+
+`,
+
+activity:[
+"Bank asks you to send OTP through WhatsApp.",
+"Official app notification you expected.",
+"Unexpected account verification link."
+],
+
+answers:["scam","safe","scam"],
+
+quiz:{
+q:"Does HTTPS alone prove a website is legitimate?",
+options:["Yes","No","Always","Only for banks"],
+answer:1
+}
+
+},
+
+{
+title:"SMS & Messaging Scams 📱",
+
+objective:"Recognize smishing and suspicious messaging patterns.",
+
+content:`
+
+<h3>What is smishing?</h3>
+
+<p>
+Smishing is phishing performed through SMS or messaging services.
+</p>
+
+<h3>Common examples</h3>
+
+<ul>
+<li>Fake parcel messages</li>
+<li>Fake bank alerts</li>
+<li>Fake prizes</li>
+<li>Fake payment notices</li>
+<li>Fake verification messages</li>
+</ul>
+
+<h3>Example</h3>
+
+<p>
+"Your parcel could not be delivered. Pay RM3.50 to reschedule."
+</p>
+
+<h3>Safe response</h3>
+
+<p>
+Do not click the message link. Check the delivery company's official
+app or website independently.
+</p>
+`,
+
+activity:[
+"Unexpected parcel link asking for RM3.50.",
+"Official delivery notification you expected.",
+"Unknown sender asks you to verify your account."
+],
+
+answers:["scam","safe","scam"],
+
+quiz:{
+q:"What should you do with an unexpected parcel link?",
+options:[
+"Click it",
+"Verify through the official delivery service",
+"Send your ID",
+"Pay immediately"
+],
+answer:1
+}
+
+},
+
+{
+title:"Phone & Voice Scams 📞",
+
+objective:"Understand vishing and phone-based social engineering.",
+
+content:`
+
+<h3>What is vishing?</h3>
+
+<p>
+Vishing means voice phishing. A caller pretends to be a trusted
+organization or person.
+</p>
+
+<h3>Possible impersonations</h3>
+
+<ul>
+<li>Bank officer</li>
+<li>Government officer</li>
+<li>Police officer</li>
+<li>Customer service</li>
+<li>Delivery company</li>
+</ul>
+
+<h3>Common tactics</h3>
+
+<ul>
+<li>Fear</li>
+<li>Urgency</li>
+<li>Financial pressure</li>
+<li>Requests for OTP</li>
+</ul>
+
+<h3>Safe action</h3>
+
+<p>
+End the call and contact the organization using an official number.
+</p>
+`,
+
+activity:[
+"Caller says your account will close in five minutes.",
+"Caller asks for OTP.",
+"Caller tells you to independently call the official number."
+],
+
+answers:["scam","scam","safe"],
+
+quiz:{
+q:"What should you do when a suspicious caller asks for an OTP?",
+options:[
+"Give it",
+"Do not share it",
+"Post it",
+"Read it slowly"
+],
+answer:1
+}
+
+},
+
+{
+title:"Fake Websites & Links 🌐",
+
+objective:"Learn how to inspect links and websites.",
+
+content:`
+
+<h3>Inspect the URL</h3>
+
+<ul>
+<li>Misspelled domains</li>
+<li>Unexpected words</li>
+<li>Strange domains</li>
+<li>Redirects</li>
+<li>Fake login pages</li>
+</ul>
+
+<h3>Do not trust appearance alone</h3>
+
+<p>
+Scammers can copy logos and website designs.
+</p>
+
+<p>
+HTTPS is useful for encrypted connections, but it does not prove
+that the website owner is trustworthy.
+</p>
+`,
+
+activity:[
+"bank-security.example",
+"Known official website you typed manually.",
+"Unexpected shortened login link."
+],
+
+answers:["scam","safe","verify"],
+
+quiz:{
+q:"Which should make you more cautious?",
+options:[
+"Misspelled domain",
+"Known official website",
+"Your saved bookmark",
+"Official app"
+],
+answer:0
+}
+
+},
+
+{
+title:"Online Shopping Scams 🛒",
+
+objective:"Identify fake shops and unrealistic online offers.",
+
+content:`
+
+<h3>Common warning signs</h3>
+
+<ul>
+<li>Extremely cheap prices</li>
+<li>Pressure to pay immediately</li>
+<li>Fake reviews</li>
+<li>Stolen photos</li>
+<li>No reliable contact information</li>
+<li>Unusual payment requests</li>
+</ul>
+
+<h3>Safe shopping</h3>
+
+<ul>
+<li>Research the seller</li>
+<li>Compare prices</li>
+<li>Use platform protections</li>
+<li>Do not let countdown timers pressure you</li>
+</ul>
+`,
+
+activity:[
+"RM3,000 phone sold for RM300 with 60-second countdown.",
+"Established seller with platform protection.",
+"Seller demands payment outside the platform."
+],
+
+answers:["scam","safe","scam"],
+
+quiz:{
+q:"Which is a shopping scam warning sign?",
+options:[
+"Normal price",
+"Established seller",
+"Extremely unrealistic discount",
+"Clear return policy"
+],
+answer:2
+}
+
+},
+
+{
+title:"Job Scams 💼",
+
+objective:"Recognize fake job advertisements.",
+
+content:`
+
+<h3>Common warning signs</h3>
+
+<ul>
+<li>Huge salary for little work</li>
+<li>Guaranteed income</li>
+<li>Registration fees</li>
+<li>Training fees before employment</li>
+<li>No verifiable company</li>
+<li>Pressure to recruit others</li>
+</ul>
+
+<h3>Example</h3>
+
+<p>
+"Earn RM8,000 every week working only two hours per day.
+Pay RM300 registration today."
+</p>
+`,
+
+activity:[
+"RM8,000/week for 2 hours + RM300 registration.",
+"Normal interview with verifiable company.",
+"Recruit five friends before receiving payment."
+],
+
+answers:["scam","safe","scam"],
+
+quiz:{
+q:"Why is an upfront registration fee suspicious?",
+options:[
+"It may be a scam fee",
+"It guarantees employment",
+"It proves the company is real",
+"It increases salary"
+],
+answer:0
+}
+
+},
+
+{
+title:"Investment Scams 📈",
+
+objective:"Recognize unrealistic investment promises.",
+
+content:`
+
+<h3>Warning signs</h3>
+
+<ul>
+<li>Guaranteed profits</li>
+<li>Extremely high returns</li>
+<li>Very short timeframes</li>
+<li>Pressure to invest</li>
+<li>Fake testimonials</li>
+<li>Requests to recruit friends</li>
+</ul>
+
+<h3>Example</h3>
+
+<p>
+"Invest RM500 today and receive RM5,000 tomorrow. Guaranteed."
+</p>
+
+<p>
+Large guaranteed returns with little or no risk are a major warning sign.
+</p>
+`,
+
+activity:[
+"Guaranteed 10x return tomorrow.",
+"Investment clearly explains risks.",
+"Person pressures you to invest immediately."
+],
+
+answers:["scam","safe","scam"],
+
+quiz:{
+q:"Which is a major investment scam warning sign?",
+options:[
+"Clear risks",
+"Independent research",
+"Guaranteed huge profits",
+"Transparent information"
+],
+answer:2
+}
+
+},
+
+{
+title:"Impersonation Scams 🎭",
+
+objective:"Learn how scammers pretend to be trusted people.",
+
+content:`
+
+<h3>Scammers may pretend to be</h3>
+
+<ul>
+<li>Friends</li>
+<li>Family</li>
+<li>Teachers</li>
+<li>Banks</li>
+<li>Companies</li>
+<li>Government agencies</li>
+</ul>
+
+<h3>Example</h3>
+
+<p>
+A friend suddenly messages from a new number and urgently asks
+for money.
+</p>
+
+<h3>Safe action</h3>
+
+<p>
+Verify using another trusted communication method.
+</p>
+`,
+
+activity:[
+"Friend's new number asks for money.",
+"Friend confirms the request through another channel.",
+"Unknown account pretends to be your teacher."
+],
+
+answers:["verify","safe","scam"],
+
+quiz:{
+q:"How should you verify an unusual request from a friend?",
+options:[
+"Send money immediately",
+"Use another trusted channel",
+"Ask for their password",
+"Send your OTP"
+],
+answer:1
+}
+
+},
+
+{
+title:"Account Takeover 🔐",
+
+objective:"Learn how accounts can become compromised.",
+
+content:`
+
+<h3>Possible causes</h3>
+
+<ul>
+<li>Weak passwords</li>
+<li>Password reuse</li>
+<li>Phishing</li>
+<li>Leaked passwords</li>
+<li>Malicious software</li>
+</ul>
+
+<h3>Protection</h3>
+
+<ul>
+<li>Use unique passwords</li>
+<li>Use MFA</li>
+<li>Enable security alerts</li>
+<li>Keep software updated</li>
+<li>Use official login pages</li>
+</ul>
+
+<p class="yellow">
+Never enter your real password into the ShieldScam game.
+</p>
+`,
+
+activity:[
+"Use the same password everywhere.",
+"Use unique passwords.",
+"Enable MFA."
+],
+
+answers:["scam","safe","safe"],
+
+quiz:{
+q:"Which helps protect an account?",
+options:[
+"Password reuse",
+"Sharing passwords",
+"MFA",
+"123456"
+],
+answer:2
+}
+
+},
+
+{
+title:"Prize & Giveaway Scams 🎁",
+
+objective:"Recognize fake prizes and giveaway scams.",
+
+content:`
+
+<h3>Warning signs</h3>
+
+<ul>
+<li>You never entered the competition</li>
+<li>You must pay a fee</li>
+<li>You must provide sensitive information</li>
+<li>Suspicious links</li>
+</ul>
+
+<h3>Golden Rule</h3>
+
+<p>
+If you did not enter a competition, be cautious about unexpected
+prize notifications.
+</p>
+`,
+
+activity:[
+"You won a prize you never entered for, but must pay RM100.",
+"You entered an official school competition.",
+"Prize message asks for your OTP."
+],
+
+answers:["scam","safe","scam"],
+
+quiz:{
+q:"Which is a giveaway scam warning sign?",
+options:[
+"You must pay to claim an unexpected prize",
+"You entered the competition",
+"Official rules are available",
+"No unusual information requested"
+],
+answer:0
+}
+
+},
+
+{
+title:"QR Code Scams 📷",
+
+objective:"Learn to verify QR payments before confirming them.",
+
+content:`
+
+<h3>QR codes can lead to</h3>
+
+<ul>
+<li>Legitimate websites</li>
+<li>Fake websites</li>
+<li>Phishing pages</li>
+<li>Fake payment pages</li>
+</ul>
+
+<h3>Before paying</h3>
+
+<ol>
+<li>Check recipient</li>
+<li>Check amount</li>
+<li>Check destination</li>
+<li>Confirm transaction</li>
+</ol>
+
+<p>
+Do not assume a QR code is safe simply because it looks professional.
+</p>
+`,
+
+activity:[
+"QR payment shows an unexpected recipient.",
+"QR payment shows the correct recipient and amount.",
+"QR link redirects to an unfamiliar login page."
+],
+
+answers:["scam","safe","scam"],
+
+quiz:{
+q:"What should you check before confirming a QR payment?",
+options:[
+"Recipient and amount",
+"Wallpaper",
+"Battery",
+"Phone case"
+],
+answer:0
+}
+
+},
+
+{
+title:"Social Media Scams 📱",
+
+objective:"Recognize scams on social media.",
+
+content:`
+
+<h3>Common examples</h3>
+
+<ul>
+<li>Fake profiles</li>
+<li>Fake giveaways</li>
+<li>Fake shops</li>
+<li>Investment groups</li>
+<li>Impersonated friends</li>
+</ul>
+
+<h3>Red flags</h3>
+
+<ul>
+<li>New account</li>
+<li>Unusual activity</li>
+<li>Pressure</li>
+<li>Money requests</li>
+<li>Suspicious links</li>
+</ul>
+
+<p>
+Verify important requests independently.
+</p>
+`,
+
+activity:[
+"New account promises guaranteed investment profits.",
+"Known school account posts an official announcement.",
+"Impersonated friend requests money."
+],
+
+answers:["scam","safe","scam"],
+
+quiz:{
+q:"Which is a social-media scam warning sign?",
+options:[
+"Unexpected money request",
+"Normal school post",
+"Public hobby",
+"Normal photo"
+],
+answer:0
+}
+
+},
+
+{
+title:"AI & Deepfake Scams 🤖",
+
+objective:"Understand how AI-generated content can be used in impersonation.",
+
+content:`
+
+<h3>AI can help create convincing fake content</h3>
+
+<ul>
+<li>AI-generated voices</li>
+<li>Manipulated images</li>
+<li>Fake videos</li>
+<li>Fake profiles</li>
+<li>Impersonation messages</li>
+</ul>
+
+<h3>Important</h3>
+
+<p>
+A familiar voice, image or video is not always enough to prove identity.
+</p>
+
+<h3>Verification</h3>
+
+<p class="blue">
+STOP → CONTACT THROUGH ANOTHER CHANNEL → VERIFY
+</p>
+`,
+
+activity:[
+"Voice message sounds like a family member asking for urgent money.",
+"Person confirms the request through another channel.",
+"Video asks you to send an OTP."
+],
+
+answers:["verify","safe","scam"],
+
+quiz:{
+q:"Why can deepfakes be dangerous?",
+options:[
+"They can make fake content look convincing",
+"They remove scams",
+"They guarantee identity",
+"They prevent phishing"
+],
+answer:0
+}
+
+},
+
+{
+title:"What To Do If You Encounter a Scam 🚨",
+
+objective:"Learn how to respond safely after encountering suspicious activity.",
+
+content:`
+
+<h3>STOP</h3>
+<p>
+Stop interacting with the suspicious message or website.
+</p>
+
+<h3>ASSESS</h3>
+<p>
+Consider what information or actions may have been exposed.
+</p>
+
+<h3>PROTECT</h3>
+<p>
+Secure potentially affected accounts and information.
+</p>
+
+<h3>REPORT</h3>
+<p>
+Use appropriate platform or official reporting channels.
+</p>
+
+<h3>MONITOR</h3>
+<p>
+Watch accounts and communications for further suspicious activity.
+</p>
+
+<p class="blue">
+STOP → ASSESS → PROTECT → REPORT → MONITOR
+</p>
+`,
+
+activity:[
+"You clicked a suspicious link. Stop interacting with it.",
+"You think account information may have been exposed.",
+"You notice suspicious activity after an incident."
+],
+
+answers:["safe","safe","safe"],
+
+quiz:{
+q:"What is a good first response to suspicious activity?",
+options:[
+"Continue clicking",
+"Stop interacting and assess",
+"Send more information",
+"Pay immediately"
+],
+answer:1
+}
+
+}
+
+];
+
+
+/* ============================================================
+   LESSON FUNCTIONS
+============================================================ */
+
+function renderLessons(){
+
+    let box=document.getElementById("lessonList");
+
+    if(!box)return;
+
+    box.innerHTML="";
+
+    lessons.forEach((l,i)=>{
+
+        let complete=state.lessons.includes(i);
+
+        let div=document.createElement("div");
+
+        div.className="card lesson-card";
+
+        div.innerHTML=`
+
+        <div>
+
+        <h2>${i+1}. ${l.title}</h2>
+
+        <p>${l.objective}</p>
+
+        <p class="${complete?'green':'yellow'}">
+        ${complete?"✅ Completed":"📖 Not completed"}
+        </p>
+
+        </div>
+
+        <button class="${complete?'secondary':'primary'}"
+        onclick="openLesson(${i})">
+
+        ${complete?"Review":"Start Lesson"}
+
+        </button>
+
+        `;
+
+        box.appendChild(div);
+
+    });
+
+}
+
+
+let currentLesson=-1;
+
+function openLesson(i){
+
+    currentLesson=i;
+
+    document
+        .querySelectorAll(".page")
+        .forEach(p=>p.classList.remove("active"));
+
+    document
+        .getElementById("lessonView")
+        .classList.add("active");
+
+    document.getElementById("pageTitle").textContent=
+        "Lesson "+(i+1);
+
+    let l=lessons[i];
+
+    document.getElementById("lessonTitle").textContent=
+        (i+1)+". "+l.title;
+
+    document.getElementById("lessonBody").innerHTML=
+        "<p><b>Learning Objective:</b> "+l.objective+"</p>"+
+        l.content;
+
+    let activity="";
+
+    l.activity.forEach((x,j)=>{
+
+        activity+=`
+
+        <button class="quiz-option"
+        onclick="lessonActivity(${j})">
+
+        ${x}
+
+        </button>
+
+        `;
+
+    });
+
+    document.getElementById("lessonActivity").innerHTML=
+        activity;
+
+    window.lessonActivityAnswers=l.answers;
+
+    let q=l.quiz;
+
+    let html="<h3>"+q.q+"</h3>";
+
+    q.options.forEach((x,j)=>{
+
+        html+=`
+
+        <button class="quiz-option"
+        onclick="answerLesson(${j})">
+
+        ${String.fromCharCode(65+j)}. ${x}
+
+        </button>
+
+        `;
+
+    });
+
+    document.getElementById("lessonQuiz").innerHTML=html;
+
+}
+
+
+function lessonActivity(i){
+
+    let answer=window.lessonActivityAnswers[i];
+
+    if(answer==="scam"){
+
+        toast("🔴 SCAM detected");
+
+    }else if(answer==="safe"){
+
+        toast("🟢 SAFE");
+
+    }else{
+
+        toast("🟡 VERIFY before trusting");
+
+    }
+
+}
+
+
+function answerLesson(choice){
+
+    let q=lessons[currentLesson].quiz;
+
+    if(choice===q.answer){
+
+        toast("✅ Correct! Lesson completed.");
+
+        if(!state.lessons.includes(currentLesson)){
+
+            state.lessons.push(currentLesson);
+
+            addReward(50,50);
+
+        }
+
+        renderLessons();
+
+    }else{
+
+        toast("❌ Not correct. Read the lesson and try again.");
+
+    }
+
+}
+
+
+/* ============================================================
+   100 QUIZ QUESTIONS
+============================================================ */
+
+const quizQuestions=[
+
+["What is an online scam?",["A computer game","A dishonest attempt to trick someone","A software update","A normal advertisement"],1],
+["What should you do when a message creates extreme urgency?",["Click immediately","Forward it","Stop and verify","Send money"],2],
+["What is phishing?",["A type of online game","A scam that tricks people into revealing information","A video service","A password manager"],1],
+["Which is a phishing warning sign?",["Unexpected request for sensitive information","Normal school announcement","Saved contact","Offline document"],0],
+["What does smishing refer to?",["Phishing through SMS/messages","Shopping online","Password encryption","Video editing"],0],
+["What does vishing mean?",["Video phishing","Voice phishing","Website phishing","Virus scanning"],1],
+["A suspicious message asks for your OTP. What should you do?",["Share it","Post it online","Do not share it and verify independently","Forward it"],2],
+["What is a common social-engineering tactic?",["Creating urgency","Improving Wi-Fi","Compressing files","Updating software"],0],
+["Does HTTPS alone prove a website is legitimate?",["Yes","No","Always","Only at night"],1],
+["Which URL deserves more caution?",["Correctly verified official domain","Misspelled domain pretending to be an organization","Known school website","Normal homepage"],1],
+
+["Unexpected parcel SMS with a link. What should you do?",["Click","Verify through official service","Reply with ID","Pay immediately"],1],
+["Common shopping scam warning sign?",["Extremely unrealistic discount","Clear seller information","Normal price","Platform protection"],0],
+["Job promises huge income for almost no work. What should you do?",["Pay","Investigate","Send password","Recruit friends"],1],
+["What is suspicious about an upfront job fee?",["It may be a scam","It guarantees employment","It proves company is real","It increases salary"],0],
+["Which investment statement is a warning sign?",["Returns depend on conditions","There are risks","Guaranteed huge profits tomorrow","Research first"],2],
+["What is impersonation?",["Pretending to be another person or organization","Creating password","Installing app","Updating software"],0],
+["Friend suddenly asks for money from a new number. What should you do?",["Send immediately","Verify through another channel","Share account","Ignore forever"],1],
+["Which helps protect an account?",["Reuse password","Share passwords","MFA","Use 123456"],2],
+["What should you do with a suspicious link?",["Click","Verify destination independently","Send everyone","Enter password"],1],
+["Which is a giveaway scam warning sign?",["Pay to claim unexpected prize","Entered legitimate competition","No payment","Official rules"],0],
+
+["What is a QR code scam?",["QR code used to trick someone into fraudulent destination","Normal QR code","Camera feature","Barcode scanner"],0],
+["Before QR payment, what should you check?",["Recipient and amount","Wallpaper","Battery","Brightness"],0],
+["Which is a social-media scam warning sign?",["Unexpected money request","Normal post","Public info","School announcement"],0],
+["Why can AI make scams harder to recognize?",["It can create convincing fake content","It removes scams","It prevents phishing","It guarantees identity"],0],
+["Safest response to unexpected urgent request?",["Act","Verify independently","Send money","Share information"],1],
+["Which information should you be careful about sharing?",["Passwords","Public weather","General hobbies","Public news"],0],
+["Scammer says account closes in five minutes. What tactic?",["Urgency","Encryption","Backup","Authentication"],0],
+["Which is safer?",["Click unexpected bank link","Open official banking app","Reply","Give OTP"],1],
+["Website asks for unusual information. What should you do?",["Provide","Stop and verify","Share publicly","Use someone else's"],1],
+["Which password practice is safer?",["Same password everywhere","Unique strong passwords","Password123","Name and birthday"],1],
+
+["What does MFA provide?",["Additional authentication factor","Free money","Faster internet","New email"],0],
+["Fake shopping-site warning sign?",["Countdown plus unrealistic deal","Return policy","Verified seller","Platform payment"],0],
+["Stranger online urgently needs money. What should you do?",["Send","Verify situation","Give password","Share OTP"],1],
+["Which is NOT a good scam response?",["Verify","Stop","Share OTP","Report"],2],
+["Why do scammers use fear?",["Pressure people into acting without thinking","Improve security","Teach cybersecurity","Update software"],0],
+["Suspicious website requests password. What should you do?",["Enter","Close and use official site/app","Email it","Share screenshot"],1],
+["Suspicious job offer?",["Verifiable company","Normal interview","Guaranteed huge salary","Clear description"],2],
+["What should you do before investing?",["Research independently","Trust screenshots","Borrow immediately","Follow pressure"],0],
+["Fake-prize warning sign?",["Unexpected prize requiring payment","Official competition","Public announcement","No info requested"],0],
+["Account may be compromised. What should you do?",["Ignore","Secure account and recovery steps","Share password","Post login"],1],
+
+["Example of impersonation?",["Someone pretending to be your bank","Reading news","Installing app","Watching video"],0],
+["Why should caller ID not be your only verification?",["Caller information can be misleading or manipulated","Phones cannot call","All calls are scams","Caller ID illegal"],0],
+["What should you do with suspicious messages?",["Verify before acting","Forward","Click","Give info"],0],
+["Safer way to access bank service?",["Unexpected link","Official banking app","Random search result","Unknown link"],1],
+["What is social engineering?",["Manipulating people into taking action or revealing information","Building roads","Designing buildings","Creating posts"],0],
+["Which emotion can scammers exploit?",["Fear","Urgency","Excitement","All"],3],
+["Friend requests money unexpectedly?",["Verify identity","Send","Share OTP","Give access"],0],
+["Strong warning sign in investment?",["Guaranteed extremely high return","Risk statement","Independent info","Transparent fees"],0],
+["Before scanning unexpected QR?",["Check context and destination","Scan immediately","Enter password","Send money"],0],
+["Scam message makes you panic?",["Act","Stop and verify","Pay","Reply"],1],
+
+["Which is safer?",["Reused password","Unique password/passphrase","Password123","Name+birthday"],1],
+["What can phishing steal?",["Login info","Personal info","Financial info","All"],3],
+["What does suspicious domain suggest?",["May not be what it claims","Definitely safe","Automatically official","Guarantees security"],0],
+["Which is suspicious?",["You must pay now or lose everything","Normal notification","Official info","No unusual request"],0],
+["Unexpected attachment?",["Open","Verify sender and context","Forward","Download everywhere"],1],
+["Common shopping scam tactic?",["Fake urgency","Fake reviews","Unrealistic discounts","All"],3],
+["Major fake job warning?",["Payment before employment","Company info","Normal interview","Description"],0],
+["Investment opportunity pressures immediate action?",["Stop and research","Invest","Borrow","Recruit"],0],
+["Why impersonate trusted organizations?",["Make requests believable","Improve service","Protect users","Provide support"],0],
+["Benefit of MFA?",["Adds security layer","Removes all risks","Guarantees no hacking","Replaces every password"],0],
+
+["Most suspicious message?",["Your account is safe","URGENT send OTP within 2 minutes","Statement ready","School event"],1],
+["Bank message claims to need information?",["Use official app/contact","Click link","Reply OTP","Send password"],0],
+["Red flag in online profile?",["Sudden unusual money request","Normal posts","Known contact","Public hobby"],0],
+["Can scammer use a real company logo?",["Yes","No","Only banks","Logos prevent scams"],0],
+["Why not trust logos alone?",["They can be copied","Cannot exist online","They are passwords","Prevent phishing"],0],
+["Safest approach?",["Verify using independent official source","Trust message","Follow pressure","Share first"],0],
+["Fake giveaway sign?",["Pay to receive prize","Official rules","Entered competition","No sensitive info"],0],
+["QR payment check?",["Recipient and amount","Phone case","Wallpaper","Battery"],0],
+["AI voice scam?",["Scam using AI-generated/manipulated voice","Music app","Recorder","Normal call"],0],
+["Voice message sounds like family and asks money?",["Verify another channel","Send","Share password","Give access"],0],
+
+["First step in STOP-VERIFY-PROTECT?",["Stop","Pay","Reply","Share"],0],
+["What does VERIFY mean?",["Check using trustworthy independent source","Click","Send money","Share OTP"],0],
+["What does PROTECT mean?",["Secure affected accounts/information","Ignore","Forward","Share passwords"],0],
+["What does REPORT mean?",["Notify appropriate platform/authority","Post password","Reply scammer","Pay"],0],
+["What does MONITOR mean?",["Watch for suspicious activity","Delete everything","Send money","Give access"],0],
+["NOT a good cybersecurity habit?",["Reusing passwords everywhere","MFA","Verify","Update software"],0],
+["Suspicious payment request?",["Verify before paying","Pay","Send OTP","Borrow"],0],
+["Scam pressure tactic?",["You only have 60 seconds","Take your time","Verify","Read terms"],0],
+["Why create fake urgency?",["Reduce careful thinking","Improve security","Help customers","Education"],0],
+["What should NEVER be shared with unknown person?",["OTP","Password","Sensitive account info","All"],3],
+
+["Accidentally click suspicious link?",["Stop interacting and assess","Click more","Share password","Ignore warnings"],0],
+["May have exposed sensitive info?",["Take protective steps promptly","Do nothing","Post","Give more"],0],
+["Fake login page designed to?",["Trick users into entering information","Improve security","Update phone","Teach"],0],
+["Which alone does NOT guarantee legitimacy?",["HTTPS","Logo","Professional design","All"],3],
+["Why can fake websites look convincing?",["Copy legitimate design/branding","Cannot copy","Logo prevents scams","HTTPS guarantees"],0],
+["Safe online shopping approach?",["Research seller","Countdown pressure","Trust every review","Ignore seller"],0],
+["Job requires payment before employment?",["Major warning sign and investigate","Pay","Password","Recruit"],0],
+["Why suspicious guaranteed investment profits?",["Legitimate investments involve uncertainty/risk","Proves safe","Guarantees success","Always approved"],0],
+["Social account suddenly behaves strangely?",["Verify identity before unusual requests","Send money","Share password","Give access"],0],
+["Why can deepfakes be dangerous?",["Fake content can appear convincing","Prevent scams","Guarantee identity","Remove misinformation"],0],
+
+["Safest principle?",["Think before you click","Click before thinking","Trust everything","Share first"],0],
+["Prevent account takeover?",["Unique passwords and MFA","Password reuse","Share passwords","Ignore alerts"],0],
+["Unexpected sensitive information request?",["Verify independently","Provide immediately","Forward","Post"],0],
+["Particularly suspicious combination?",["Urgency + money request + suspicious link","Normal notification","Official app","Public announcement"],0],
+["Unsure whether message is genuine?",["Pause and verify","Act immediately","Pay","Reply with info"],0],
+["Can scammers target social media users?",["Yes","No","Only businesses","Only adults"],0],
+["Can scammers pretend to be friends or family?",["Yes","No","Only email","Only websites"],0],
+["Best general rule for suspicious requests?",["Stop, think and verify","Act immediately","Trust sender","Share first"],0],
+["Important cybersecurity habit?",["Verify before trusting","Trust before verifying","Click first","Share first"],0],
+["Main goal of ShieldScam?",["Teach people to recognize and respond safely to scams","Make risky investments","Encourage suspicious clicks","Collect passwords"],0]
+
+];
+
+let quizIndex=null;
+let quizAnswered=false;
+
+
+/* ============================================================
+   QUIZ
+============================================================ */
+
+function getUnusedQuiz(){
+
+    let available=[];
+
+    for(let i=0;i<quizQuestions.length;i++){
+
+        let id="Q"+String(i+1).padStart(3,"0");
+
+        if(!state.quizCompleted.includes(id)){
+
+            available.push(i);
+
+        }
+
+    }
+
+    if(available.length===0){
+
+        return null;
+
+    }
+
+    return available[
+        Math.floor(Math.random()*available.length)
+    ];
+}
+
+
+function loadQuiz(){
+
+    let area=document.getElementById("quizArea");
+
+    if(state.quizCompleted.length>=100){
+
+        area.innerHTML=`
+
+        <div class="card">
+
+        <h2 class="green">🎉 Quiz Completed!</h2>
+
+        <p>
+        You have completed all 100 unique questions.
+        </p>
+
+        </div>
+
+        `;
+
+        return;
+
+    }
+
+    quizIndex=getUnusedQuiz();
+
+    quizAnswered=false;
+
+    let q=quizQuestions[quizIndex];
+
+    let id="Q"+String(quizIndex+1).padStart(3,"0");
+
+    let html=`
+
+    <p class="blue"><b>${id}</b></p>
+
+    <h2 style="margin:15px 0">${q[0]}</h2>
+
+    `;
+
+    q[1].forEach((option,i)=>{
+
+        html+=`
+
+        <button class="quiz-option"
+        onclick="answerQuiz(${i})">
+
+        ${String.fromCharCode(65+i)}. ${option}
+
+        </button>
+
+        `;
+
+    });
+
+    html+=`
+
+    <div id="quizFeedback"></div>
+
+    `;
+
+    area.innerHTML=html;
+
+}
+
+
+function answerQuiz(choice){
+
+    if(quizAnswered)return;
+
+    quizAnswered=true;
+
+    let q=quizQuestions[quizIndex];
+
+    let id="Q"+String(quizIndex+1).padStart(3,"0");
+
+    let buttons=document.querySelectorAll(
+        "#quizArea .quiz-option"
+    );
+
+    buttons.forEach((b,i)=>{
+
+        if(i===q[2]){
+
+            b.classList.add("correct");
+
+        }
+
+        if(i===choice && i!==q[2]){
+
+            b.classList.add("wrong");
+
+        }
+
+    });
+
+    if(choice===q[2]){
+
+        state.quizCompleted.push(id);
+
+        addReward(20,20);
+
+        document.getElementById("quizFeedback").innerHTML=`
+
+        <div class="explanation">
+
+        <b class="green">✅ Correct!</b>
+
+        <p>
+        You selected the safest response.
+        </p>
+
+        <button class="primary"
+        onclick="loadQuiz()">
+
+        Next Question →
+
+        </button>
+
+        </div>
+
+        `;
+
+    }else{
+
+        document.getElementById("quizFeedback").innerHTML=`
+
+        <div class="explanation">
+
+        <b class="red">❌ Incorrect</b>
+
+        <p>
+        Correct answer:
+        <b>${q[1][q[2]]}</b>
+        </p>
+
+        <button class="primary"
+        onclick="loadQuiz()">
+
+        Next Question →
+
+        </button>
+
+        </div>
+
+        `;
+
+    }
+
+    save();
+
+}
+
+
+/* ============================================================
+   MISSIONS
+============================================================ */
+
+const missions=[
+
+{
+title:"🔎 Scam Detective",
+description:"Classify suspicious messages.",
+badge:"Scam Spotter",
+points:50,
+task:"Which response is safest?",
+options:[
+"Click the urgent bank link",
+"Open the official bank app independently",
+"Reply with OTP"
+],
+answer:1
+},
+
+{
+title:"💕 Love Defender",
+description:"Identify warning signs in an online relationship scam.",
+badge:"Love Defender",
+points:75,
+task:"Someone you met online quickly asks for RM2,000. What should you do?",
+options:[
+"Send money",
+"Verify identity and do not send money",
+"Borrow money"
+],
+answer:1
+},
+
+{
+title:"💼 Job Offer Challenge",
+description:"Find suspicious clues in a fake job advertisement.",
+badge:"Career Protector",
+points:100,
+task:"Job offers RM8,000/week and requires RM300 registration. What is the biggest warning?",
+options:[
+"High unrealistic income + upfront fee",
+"Nice advertisement",
+"Short application form"
+],
+answer:0
+},
+
+{
+title:"⚡ Scam or Safe",
+description:"Classify online situations.",
+badge:"Scam Hunter",
+points:100,
+task:"A friend suddenly asks for money from a new number. What should you do?",
+options:[
+"Send immediately",
+"Verify independently",
+"Share your password"
+],
+answer:1
+},
+
+{
+title:"🕵️ Spot the Red Flags",
+description:"Find suspicious elements on a fictional shopping site.",
+badge:"Red Flag Hunter",
+points:100,
+task:"Which combination is most suspicious?",
+options:[
+"Normal price + verified seller",
+"Misspelled URL + countdown + huge discount",
+"Clear return policy"
+],
+answer:1
+},
+
+{
+title:"💰 Investment Simulator",
+description:"Evaluate an unrealistic investment promise.",
+badge:"Investment Defender",
+points:75,
+task:"RM500 becomes RM5,000 tomorrow guaranteed. What should you do?",
+options:[
+"Invest immediately",
+"Research independently first",
+"Borrow money"
+],
+answer:1
+},
+
+{
+title:"🔐 Password Fortress",
+description:"Choose safe password practices.",
+badge:"Cyber Guardian",
+points:100,
+task:"Which practice is safest?",
+options:[
+"Reuse one password",
+"Use unique strong passwords + MFA",
+"Use birthday"
+],
+answer:1
+},
+
+{
+title:"🚨 Emergency Response",
+description:"Respond to suspicious activity.",
+badge:"Emergency Defender",
+points:100,
+task:"After interacting with a suspicious page, what is appropriate?",
+options:[
+"Continue clicking",
+"Stop, assess, protect and monitor",
+"Give the scammer more information"
+],
+answer:1
+}
+
+];
+
+
+function renderMissions(){
+
+    let box=document.getElementById("missionList");
+
+    if(!box)return;
+
+    box.innerHTML="";
+
+    missions.forEach((m,i)=>{
+
+        let complete=state.missions.includes(i);
+
+        box.innerHTML+=`
+
+        <div class="card mission-card
+        ${complete?'mission-complete':''}">
+
+        <h2>${m.title}</h2>
+
+        <p>${m.description}</p>
+
+        <br>
+
+        <p>
+        🎯 Reward: <b>${m.points}</b> Shield Points
+        </p>
+
+        <p>
+        🏅 Badge: ${m.badge}
+        </p>
+
+        <br>
+
+        <button class="${complete?'secondary':'primary'}"
+        onclick="playMission(${i})"
+        ${complete?'disabled':''}>
+
+        ${complete?"✅ Completed":"Start Mission"}
+
+        </button>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+
+function playMission(i){
+
+    let m=missions[i];
+
+    let answer=prompt(
+        m.task+
+        "\n\n"+
+        m.options.map(
+            (x,j)=>
+            String.fromCharCode(65+j)+". "+x
+        ).join("\n")
+        +
+        "\n\nEnter A, B or C:"
+    );
+
+    if(answer===null)return;
+
+    answer=answer.trim().toUpperCase();
+
+    let index={
+        A:0,
+        B:1,
+        C:2
+    }[answer];
+
+    if(index===m.answer){
+
+        if(!state.missions.includes(i)){
+
+            state.missions.push(i);
+
+            state.points+=m.points;
+            state.xp+=m.points;
+
+            unlockMissionBadge(i);
+
+            save();
+
+            toast("🎉 Mission Complete!");
+
+        }
+
+    }else{
+
+        toast("❌ Not quite. Review the mission and try again.");
+
+    }
+
+}
+
+
+function unlockMissionBadge(i){
+
+    let names=[
+        "Scam Spotter",
+        "Love Defender",
+        "Career Protector",
+        "Scam Hunter",
+        "Red Flag Hunter",
+        "Investment Defender",
+        "Cyber Guardian",
+        "Emergency Defender"
+    ];
+
+    if(!state.badges.includes(names[i])){
+
+        state.badges.push(names[i]);
+
+    }
+
+}
+
+
+/* ============================================================
+   BADGES
+============================================================ */
+
+const badges=[
+
+{
+name:"First Learner",
+icon:"🛡️",
+requirement:"Complete Lesson 1"
+},
+
+{
+name:"Scam Spotter",
+icon:"🔎",
+requirement:"Complete Mission 1"
+},
+
+{
+name:"Love Defender",
+icon:"💕",
+requirement:"Complete Mission 2"
+},
+
+{
+name:"Career Protector",
+icon:"💼",
+requirement:"Complete Mission 3"
+},
+
+{
+name:"Scam Hunter",
+icon:"🕵️",
+requirement:"Earn 500 Shield Points"
+},
+
+{
+name:"Cyber Guardian",
+icon:"🔐",
+requirement:"Complete Mission 7"
+},
+
+{
+name:"Quiz Master",
+icon:"🧠",
+requirement:"Complete 25 Quiz Questions"
+},
+
+{
+name:"Quiz Expert",
+icon:"🎯",
+requirement:"Complete 50 Quiz Questions"
+},
+
+{
+name:"7-Day Learner",
+icon:"🔥",
+requirement:"Maintain a 7-day activity streak"
+},
+
+{
+name:"Shield Master",
+icon:"👑",
+requirement:"Complete all missions + Final Boss"
+}
+
+];
+
+
+function renderBadges(){
+
+    let box=document.getElementById("badgeList");
+
+    if(!box)return;
+
+    checkAutomaticBadges();
+
+    box.innerHTML="";
+
+    badges.forEach(b=>{
+
+        let unlocked=state.badges.includes(b.name);
+
+        box.innerHTML+=`
+
+        <div class="badge ${unlocked?'':'locked'}">
+
+        <div class="badge-icon">
+
+        ${unlocked?b.icon:"🔒"}
+
+        </div>
+
+        <h2>${b.name}</h2>
+
+        <p>${b.requirement}</p>
+
+        <p class="${unlocked?'green':'yellow'}">
+
+        ${unlocked?"UNLOCKED":"LOCKED"}
+
+        </p>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+
+function checkAutomaticBadges(){
+
+    if(state.lessons.includes(0)){
+
+        unlockBadge("First Learner");
+
+    }
+
+    if(state.points>=500){
+
+        unlockBadge("Scam Hunter");
+
+    }
+
+    if(state.quizCompleted.length>=25){
+
+        unlockBadge("Quiz Master");
+
+    }
+
+    if(state.quizCompleted.length>=50){
+
+        unlockBadge("Quiz Expert");
+
+    }
+
+    if(state.streak>=7){
+
+        unlockBadge("7-Day Learner");
+
+    }
+
+    if(
+        state.missions.length>=8 &&
+        state.boss
+    ){
+
+        unlockBadge("Shield Master");
+
+    }
+
+}
+
+
+function unlockBadge(name){
+
+    if(!state.badges.includes(name)){
+
+        state.badges.push(name);
+
+    }
+
+}
+
+
+/* ============================================================
+   DETECT MESSAGE
+============================================================ */
+
+function detectMessage(){
+
+    let text=document
+        .getElementById("messageInput")
+        .value
+        .trim();
+
+    if(!text){
+
+        toast("Please paste a message first.");
+
+        return;
+
+    }
+
+    let lower=text.toLowerCase();
+
+    let signals=[];
+    let score=0;
+
+    function check(words,label,points){
+
+        if(words.some(w=>lower.includes(w))){
+
+            signals.push(label);
+
+            score+=points;
+
+        }
+
+    }
+
+    check(
+        ["urgent","immediately","act now","within 24 hours","last chance","today only"],
+        "⏰ Urgency / pressure",
+        20
+    );
+
+    check(
+        ["otp","one-time password","verification code","security code"],
+        "🔐 OTP / verification code request",
+        30
+    );
+
+    check(
+        ["password","passcode","login details"],
+        "🔑 Password / login information request",
+        30
+    );
+
+    check(
+        ["http://","https://","www.","bit.ly","tinyurl"],
+        "🔗 Link / URL detected",
+        15
+    );
+
+    check(
+        ["pay","payment","transfer","rm","ringgit","bank account","fee"],
+        "💳 Payment / money request",
+        20
+    );
+
+    check(
+        ["you won","winner","prize","giveaway","reward"],
+        "🎁 Prize / giveaway claim",
+        20
+    );
+
+    check(
+        ["invest","investment","profit","guaranteed return","crypto"],
+        "📈 Investment language",
+        25
+    );
+
+    check(
+        ["bank","police","government","customs","court","lhdn","support"],
+        "🎭 Possible impersonation",
+        15
+    );
+
+    check(
+        ["click here","verify your account","suspended","blocked","locked"],
+        "⚠️ Account manipulation / verification pressure",
+        20
+    );
+
+    let phoneRegex=
+        /(?:\+?6?0?1[0-9][\s-]?[0-9]{3,4}[\s-]?[0-9]{3,4})/g;
+
+    let phones=text.match(phoneRegex);
+
+    if(phones){
+
+        signals.push("📞 Phone number detected");
+
+        score+=10;
+
+    }
+
+    let risk;
+
+    if(score>=60){
+
+        risk={
+            level:"HIGH RISK",
+            class:"high"
+        };
+
+    }else if(score>=30){
+
+        risk={
+            level:"MEDIUM RISK",
+            class:"medium"
+        };
+
+    }else{
+
+        risk={
+            level:"LOWER RISK",
+            class:"low"
+        };
+
+    }
+
+    let advice=[];
+
+    if(score>=30){
+
+        advice.push(
+            "Do not click suspicious links."
+        );
+
+        advice.push(
+            "Do not share OTPs or passwords."
+        );
+
+        advice.push(
+            "Verify independently using an official source."
+        );
+
+    }else{
+
+        advice.push(
+            "No major automated scam pattern was detected."
+        );
+
+        advice.push(
+            "Still verify unexpected requests before acting."
+        );
+
+    }
+
+    document.getElementById("messageResult").innerHTML=`
+
+    <div class="detect-result">
+
+    <div class="risk ${risk.class}">
+
+    ${risk.level}
+
+    </div>
+
+    <div class="card">
+
+    <h2>🔎 Detected Signals</h2>
+
+    ${
+        signals.length
+        ?
+        signals.map(
+            x=>`<span class="signal">${x}</span>`
+        ).join("")
+        :
+        "<p>No obvious keyword-based warning signal detected.</p>"
+    }
+
+    </div>
+
+    <div class="card">
+
+    <h2>💡 Recommended Next Steps</h2>
+
+    <ul style="margin:15px 0 0 20px;line-height:1.8">
+
+    ${
+        advice.map(
+            x=>`<li>${x}</li>`
+        ).join("")
+    }
+
+    </ul>
+
+    </div>
+
+    </div>
+
+    `;
+
+}
+
+
+/* ============================================================
+   PHONE DETECTOR
+============================================================ */
+
+function detectPhone(){
+
+    let raw=document
+        .getElementById("phoneInput")
+        .value
+        .trim();
+
+    if(!raw){
+
+        toast("Enter a phone number first.");
+
+        return;
+
+    }
+
+    let normalized=raw.replace(/[^\d+]/g,"");
+
+    let signals=[];
+    let score=0;
+
+    if(!/^\+?\d{8,15}$/.test(normalized)){
+
+        signals.push(
+            "⚠️ Unusual or invalid phone-number format"
+        );
+
+        score+=20;
+
+    }
+
+    if(
+        normalized.startsWith("+60") ||
+        normalized.startsWith("60") ||
+        normalized.startsWith("01")
+    ){
+
+        signals.push(
+            "🇲🇾 Malaysian-style number format detected"
+        );
+
+    }
+
+    if(
+        /(\d)\1{5,}/.test(
+            normalized.replace(/\D/g,"")
+        )
+    ){
+
+        signals.push(
+            "⚠️ Repeated-digit pattern"
+        );
+
+        score+=15;
+
+    }
+
+    if(raw.includes(" " )===false && raw.length>12){
+
+        signals.push(
+            "ℹ️ Unformatted long number"
+        );
+
+    }
+
+    let result;
+
+    if(score>=30){
+
+        result={
+            cls:"high",
+            text:"HIGHER RISK SIGNALS"
+        };
+
+    }else if(score>=15){
+
+        result={
+            cls:"medium",
+            text:"CAUTION"
+        };
+
+    }else{
+
+        result={
+            cls:"low",
+            text:"NO FORMAT-BASED RED FLAG"
+        };
+
+    }
+
+    document.getElementById("phoneResult").innerHTML=`
+
+    <div class="detect-result">
+
+    <div class="risk ${result.cls}">
+    ${result.text}
+    </div>
+
+    <div class="card">
+
+    <h2>📞 Analysis</h2>
+
+    <p>
+    Number checked:
+    <b>${escapeHTML(raw)}</b>
+    </p>
+
+    <br>
+
+    ${
+        signals.length
+        ?
+        signals.map(
+            s=>`<span class="signal">${s}</span>`
+        ).join("")
+        :
+        "<p>No obvious format-based warning signal detected.</p>"
+    }
+
+    </div>
+
+    <div class="card">
+
+    <h2>⚠️ Important</h2>
+
+    <p>
+    A phone number's format cannot prove that the owner is a scammer.
+    Treat unexpected requests for money, OTPs, passwords or sensitive
+    information as warning signs and verify through an independent
+    trusted channel.
+    </p>
+
+    </div>
+
+    </div>
+
+    `;
+
+}
+
+
+function escapeHTML(str){
+
+    return str
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+
+}
+
+
+/* ============================================================
+   LATEST SCAM INFORMATION
+============================================================ */
+
+const news=[
+
+{
+title:"AI Voice & Video Impersonation",
+tag:"AI SCAM",
+text:"Scammers can use manipulated or AI-generated voices, images or videos to make impersonation attempts more convincing. Verify unusual requests through another channel."
+},
+
+{
+title:"Fake Job & Task Scams",
+tag:"JOB SCAM",
+text:"Be cautious when an online job promises unusually high income, requires upfront payment or asks you to move money through your personal account."
+},
+
+{
+title:"Fake Investment Platforms",
+tag:"INVESTMENT",
+text:"Watch for guaranteed returns, pressure to invest quickly, fake dashboards and requests to recruit others."
+},
+
+{
+title:"Phishing & Fake Login Pages",
+tag:"PHISHING",
+text:"Attackers may imitate familiar brands and create fake login pages. Access important services through official apps or independently verified websites."
+},
+
+{
+title:"QR Payment Scams",
+tag:"QR SCAM",
+text:"Before approving a QR payment, carefully check the recipient, amount and destination."
+},
+
+{
+title:"Messaging App Impersonation",
+tag:"IMPERSONATION",
+text:"A message from a familiar name does not always prove identity. Verify unexpected requests through another trusted channel."
+},
+
+{
+title:"Fake Prize Messages",
+tag:"PRIZE SCAM",
+text:"Unexpected prize messages that request payment, OTPs or sensitive information should be treated cautiously."
+},
+
+{
+title:"Online Shopping Fraud",
+tag:"SHOPPING",
+text:"Unrealistic discounts, pressure timers, unusual payment methods and poor seller information are warning signs."
+}
+
+];
+
+
+function renderNews(){
+
+    let box=document.getElementById("newsList");
+
+    box.innerHTML="";
+
+    news.forEach(n=>{
+
+        box.innerHTML+=`
+
+        <div class="card news">
+
+        <p class="blue"><b>${n.tag}</b></p>
+
+        <h2>${n.title}</h2>
+
+        <p>${n.text}</p>
+
+        </div>
+
+        `;
+
+    });
+
+    let saved=localStorage.getItem(
+        "shieldscam_news_refresh"
+    );
+
+    if(!saved){
+
+        saved=new Date().toLocaleString();
+
+    }
+
+    document.getElementById("newsUpdated").textContent=
+        "Last refreshed: "+saved;
+
+}
+
+
+function refreshNews(){
+
+    let now=new Date().toLocaleString();
+
+    localStorage.setItem(
+        "shieldscam_news_refresh",
+        now
+    );
+
+    renderNews();
+
+    toast("📰 Scam awareness feed refreshed.");
+
+}
+
+
+/* ============================================================
+   CUSTOMIZATION
+============================================================ */
+
+function changeAvatar(a){
+
+    state.avatar=a;
+
+    document.getElementById(
+        "avatarPreview"
+    ).textContent=a;
+
+    save();
+
+}
+
+
+function saveCustomization(){
+
+    state.outfit=
+        document.getElementById("outfit").value;
+
+    state.tool=
+        document.getElementById("tool").value;
+
+    save();
+
+}
+
+
+/* ============================================================
+   FINAL BOSS
+============================================================ */
+
+const bossQuestions=[
+
+{
+q:"Fake bank warning says your account will close in 10 minutes and gives a suspicious link. What is the strongest clue?",
+options:[
+"Urgency + suspicious link",
+"Normal notification",
+"Known app"
+],
+answer:0
+},
+
+{
+q:"Someone claiming to be family urgently asks for money. What should you do?",
+options:[
+"Send immediately",
+"Verify through another channel",
+"Share OTP"
+],
+answer:1
+},
+
+{
+q:"Job offer promises huge salary and asks for registration fee.",
+options:[
+"Pay",
+"Do not pay and investigate",
+"Recruit friends"
+],
+answer:1
+},
+
+{
+q:"RM500 becomes RM5,000 tomorrow guaranteed.",
+options:[
+"Invest",
+"Research independently",
+"Borrow money"
+],
+answer:1
+},
+
+{
+q:"Unexpected QR payment request appears.",
+options:[
+"Pay immediately",
+"Check recipient, amount and destination",
+"Ignore all payment checks"
+],
+answer:1
+}
+
+];
+
+let bossIndex=0;
+
+
+function renderBoss(){
+
+    let area=document.getElementById("bossArea");
+
+    if(state.boss){
+
+        area.innerHTML=`
+
+        <div class="card">
+
+        <h1 class="green">👑 BOSS DEFEATED!</h1>
+
+        <p>
+        You identified the major scam signals.
+        </p>
+
+        </div>
+
+        `;
+
+        return;
+
+    }
+
+    let q=bossQuestions[bossIndex];
+
+    area.innerHTML=`
+
+    <p>
+    Round ${bossIndex+1} / ${bossQuestions.length}
+    </p>
+
+    <br>
+
+    <h2>${q.q}</h2>
+
+    <br>
+
+    ${
+        q.options.map(
+            (x,i)=>
+            `<button class="quiz-option"
+            onclick="answerBoss(${i})">
+            ${String.fromCharCode(65+i)}. ${x}
+            </button>`
+        ).join("")
+    }
+
+    `;
+
+}
+
+
+function answerBoss(choice){
+
+    let q=bossQuestions[bossIndex];
+
+    if(choice===q.answer){
+
+        addReward(50,50);
+
+        bossIndex++;
+
+        if(bossIndex>=bossQuestions.length){
+
+            state.boss=true;
+
+            unlockBadge("Shield Master");
+
+            save();
+
+            document.getElementById("bossArea").innerHTML=`
+
+            <div class="card">
+
+            <h1 class="green">
+            🎉 MASTER SCAMMER DEFEATED!
+            </h1>
+
+            <p>
+            You successfully identified the scam signals.
+            </p>
+
+            </div>
+
+            `;
+
+        }else{
+
+            renderBoss();
+
+        }
+
+    }else{
+
+        toast(
+            "❌ Incorrect. Review the scam signals and try again."
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   TOAST
+============================================================ */
+
+function toast(message){
+
+    let t=document.getElementById("toast");
+
+    t.textContent=message;
+
+    t.style.display="block";
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer=setTimeout(()=>{
+
+        t.style.display="none";
+
+    },2500);
+
+}
+
+
+/* ============================================================
+   INITIALIZE
+============================================================ */
+
+function init(){
+
+    updateUI();
+
+    renderLessons();
+
+    renderMissions();
+
+    renderBadges();
+
+    renderNews();
+
+    document.getElementById("avatarPreview").textContent=
+        state.avatar;
+
+    document.getElementById("outfit").value=
+        state.outfit;
+
+    document.getElementById("tool").value=
+        state.tool;
+
+}
+
+init();
+
+</script>
+
+</body>
+</html>
